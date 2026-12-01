@@ -58,9 +58,9 @@ final class ConfigAwareAttribute {
     /**
      * Constructor for the attribute class.
      *
-     * The parameters allow for customising the attribute's behavior.
+     * The parameters allow for customising the attribute's behaviour.
      *
-     * The `$globalConfig` parameter is deprecated and will be removed in version *0.4.0*.
+     * The `$globalConfig` parameter is deprecated and will be removed in the version *0.4.0*.
      * If both `$globalConfig` & `$configKey` are provided, `$configKey` takes precedence.
      *
      * @since 0.3.0 - `$configKey` replaces/deprecates `$globalConfig` which will be removed in *0.4.0*.
@@ -95,7 +95,6 @@ final class ConfigAwareAttribute {
          */
         public bool        $globalConfig = false,
     ) {
-        // TODO: validate configKey
         $this->validateConfigKey($this->configKey);
     }
 
@@ -115,7 +114,7 @@ final class ConfigAwareAttribute {
     protected function isValidConfigKey(bool|string $key): bool {
         if (is_bool($key)) return true;
 
-        return !self::$configKeyPattern || (bool)preg_match(self::$configKeyPattern, $key);
+        return !self::$configKeyPattern || preg_match(self::$configKeyPattern, $key);
     }
 
     /**
